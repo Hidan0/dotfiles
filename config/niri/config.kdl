@@ -228,6 +228,28 @@ window-rule {
 	open-floating true
 }
 
+// Noctalia: floating settings window.
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// Noctalia: blur samples the windows behind instead of the wallpaper.
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        xray false
+    }
+}
+
+// Noctalia: blurred copy of the wallpaper behind the workspaces in the overview.
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -246,10 +268,10 @@ binds {
     Mod+Shift+C hotkey-overlay-title="Open a float Terminal with qalc" { spawn-sh "ghostty --title='quickterm_ghostty' -e qalc"; }
     
 		// Mod+Shift+D hotkey-overlay-title="Run an Application: fuzzel" { spawn-sh "wofi --show drun"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn-sh "noctalia msg panel-toggle launcher"; }
     
-		Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "qs -c noctalia-shell ipc call lockScreen lock"; }
-		Super+Alt+Shift+L hotkey-overlay-title="Lock the Screen and suspend" { spawn-sh "qs -c noctalia-shell ipc call sessionMenu lockAndSuspend"; }
+		Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn-sh "noctalia msg session lock"; }
+		Super+Alt+Shift+L hotkey-overlay-title="Lock the Screen and suspend" { spawn-sh "noctalia msg session lock-and-suspend"; }
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
@@ -502,7 +524,7 @@ binds {
     // which ensures niri always processes them, even when an inhibitor is active.
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-		Mod+Shift+E hotkey-overlay-title="Noctalia session menu" { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
+		Mod+Shift+E hotkey-overlay-title="Noctalia session menu" { spawn-sh "noctalia msg panel-toggle session"; }
 
     Ctrl+Alt+Delete { quit; }
 
@@ -516,9 +538,11 @@ debug {
 }
 
 // START NOCTALIA SHELL
-spawn-at-startup "qs" "-c" "noctalia-shell"
+spawn-at-startup "noctalia"
 
-environment
+environment {
+    TERMINAL "ghostty"
+}
 output "HDMI-A-1" {
     mode "1920x1080@60.000"
 

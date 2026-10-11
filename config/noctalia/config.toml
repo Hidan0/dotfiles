@@ -1,0 +1,158 @@
+# ── Shell ─────────────────────────────────────────────────────────────────────
+
+[shell]
+polkit_agent      = true            # built-in authentication agent
+clipboard_enabled = false           # v4: enableClipboardHistory = false
+
+[shell.shadow]
+direction = "down_right"            # v4: shadowDirection = "bottom_right"
+
+[shell.panel]
+session_placement = "floating"      # v4: sessionMenu.position = "center"
+session_position  = "center"
+
+[shell.launcher.providers.session]
+global = true                       # v4: enableSessionSearch = true
+
+[shell.launcher.providers.windows]
+global = true                       # v4: enableWindowsSearch = true
+
+# ── Theme ─────────────────────────────────────────────────────────────────────
+
+[theme]
+mode    = "dark"
+source  = "builtin"
+builtin = "Catppuccin"
+
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+
+[wallpaper]
+directory       = "/home/hidan0/Pictures/Wallpapers"
+transition      = ["fade", "disc", "stripes", "wipe", "honeycomb"]  # "pixelate" no longer exists
+edge_smoothness = 0.05
+
+[wallpaper.default]
+path = "/home/hidan0/Pictures/Wallpapers/cyberpunk2077.png"
+
+[backdrop]
+enabled = true                      # blurred wallpaper in niri's overview
+
+# ── Notifications and OSD ─────────────────────────────────────────────────────
+
+[notification]
+layer              = "overlay"      # v4: overlayLayer = true
+background_opacity = 1.0
+
+[osd]
+hide_delay_ms      = 2000
+background_opacity = 1.0
+
+[osd.kinds]
+lock_keys = false                   # v4: enabledTypes = volume, microphone, brightness
+
+# ── Services ──────────────────────────────────────────────────────────────────
+
+[weather]
+enabled = true                      # needs [location] address or auto_locate
+
+[brightness]
+minimum_brightness = 0.01           # v4: enforceMinimum = true
+
+# ── Control Center ────────────────────────────────────────────────────────────
+# At most 6 shortcuts: "nightlight" is left out, "NoctaliaPerformance" no longer exists.
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+# ── Bar ───────────────────────────────────────────────────────────────────────
+
+[bar.default]
+position           = "top"
+background_opacity = 0.93
+margin_ends        = 0              # full-width bar, like the v4 "simple" type
+capsule            = true
+
+start  = ["launcher", "clock", "group:sysmon", "active_window", "media"]
+center = ["workspaces"]
+end    = ["tray", "notifications", "battery", "volume", "brightness", "control-center"]
+
+# The single v4 SystemMonitor widget becomes three sysmon widgets in a shared capsule.
+[[bar.default.capsule_group]]
+id      = "sysmon"
+members = ["cpu", "temp", "ram"]
+
+# ── Widgets ───────────────────────────────────────────────────────────────────
+
+[widget.launcher]
+glyph = "rocket"
+
+[widget.clock]
+format         = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+
+# v4: compactMode = true → gauge only, the value shows on hover.
+[widget.cpu]
+type       = "sysmon"
+stat       = "cpu_usage"
+show_value = false
+
+[widget.temp]
+type       = "sysmon"
+stat       = "cpu_temp"
+show_value = false
+
+[widget.ram]
+type       = "sysmon"
+stat       = "ram_used"
+show_value = false
+
+[widget.active_window]
+max_length   = 145
+title_scroll = "on_hover"
+
+[widget.media]
+max_length         = 145
+title_scroll       = "on_hover"
+artist_first       = true
+hide_when_no_media = true
+
+[widget.workspaces]
+label_source              = "id"
+max_label_chars           = 2
+labels_only_when_occupied = true
+focused_color             = "primary"
+occupied_color            = "secondary"
+empty_color               = "secondary"
+font_weight               = 700
+
+[widget.tray]
+drawer       = true
+hide_passive = false
+
+[widget.battery]
+display_mode   = "graphic"
+hide_when_full = true               # v4: hideIfIdle = true
+
+[widget.volume]
+show_label = false                  # v4: "onhover" has no equivalent
+
+[widget.volume.actions]
+middle = "exec pwvucontrol || pavucontrol"
+
+[widget.brightness]
+show_label = false

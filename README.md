@@ -2,9 +2,9 @@
 
 My current setup on ArchLinux:
 
-- **Login**: GDM
+- **Login**: greetd + Noctalia Greeter
 - **WM**: Niri (Wayland, scrollable-tiling)
-- **Desktop shell**: Noctalia (quickshell)
+- **Desktop shell**: Noctalia v5
 - **Terminal**: Ghostty
 - **Shell**: zsh + zinit
 - **Prompt**: oh-my-posh
