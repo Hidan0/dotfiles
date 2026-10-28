@@ -387,10 +387,14 @@ local function move_daily_tasks_to_current_day()
         end
 
         for _, task in ipairs(local_tasks) do
-            for _, task_line in ipairs(task.lines) do
-                if task_line ~= "" then
-                    vim.api.nvim_buf_set_lines(daily_bufrn, tasks_section_row, tasks_section_row, false, task.lines)
-                end
+            -- the list item range can include trailing blank lines
+            local lines = vim.tbl_filter(function(l)
+                return l ~= ""
+            end, task.lines)
+            if #lines > 0 then
+                vim.api.nvim_buf_set_lines(daily_bufrn, tasks_section_row, tasks_section_row, false, lines)
+                -- advance so tasks keep their original order
+                tasks_section_row = tasks_section_row + #lines
             end
         end
 
