@@ -8,14 +8,6 @@ return {
         end,
     },
     {
-        "nvim-mini/mini.comment",
-        event = { "BufReadPre", "BufNewFile" },
-        version = "*",
-        config = function()
-            require("mini.comment").setup()
-        end,
-    },
-    {
         "nvim-mini/mini.move",
         event = { "BufReadPre", "BufNewFile" },
         version = "*",
@@ -55,7 +47,7 @@ return {
                     typst = { "typstyle" },
                 },
                 format_on_save = {
-                    lsp_fallback = true,
+                    lsp_format = "fallback",
                     async = false,
                     timeout_ms = 1000,
                 },
@@ -63,7 +55,7 @@ return {
 
             vim.keymap.set({ "n", "v" }, "<leader>F", function()
                 conform.format({
-                    lsp_fallback = true,
+                    lsp_format = "fallback",
                     async = false,
                     timeout_ms = 1000,
                 })

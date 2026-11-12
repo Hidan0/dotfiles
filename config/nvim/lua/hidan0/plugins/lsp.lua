@@ -1,18 +1,25 @@
 -- Enable Inlay Hints
-vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function(_)
-        vim.lsp.inlay_hint.enable(true)
+vim.lsp.inlay_hint.enable(true)
 
-        vim.keymap.set("n", "<leader>ti", function()
-            vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-        end, { desc = "Toggle LSP inlay hints" })
+vim.keymap.set("n", "<leader>ti", function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Toggle LSP inlay hints" })
+
+-- Prefer LSP folds when the server provides them (markdown stays on treesitter)
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        local win = vim.fn.bufwinid(args.buf)
+        if
+            client
+            and win ~= -1
+            and vim.bo[args.buf].filetype ~= "markdown"
+            and client:supports_method("textDocument/foldingRange")
+        then
+            vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+        end
     end,
 })
-
--- Remap rename
-vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
-
-vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code actions" })
 
 return {
     {
@@ -62,6 +69,11 @@ return {
                         checkOnSave = true,
                         check = {
                             command = "clippy",
+                        },
+                        completion = {
+                            callable = {
+                                snippets = "none",
+                            },
                         },
                         inlayHints = {
                             bindingModeHints = {

@@ -42,6 +42,14 @@ vim.opt.undofile = true
 
 vim.opt.fileencoding = "utf-8"
 
+-- folding (treesitter; LSP takes over on attach, see plugins/lsp.lua)
+vim.opt.foldcolumn = "1"
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldtext = ""
+
 -- spelling
 vim.opt.spelllang = "en,it,cjk"
 vim.opt.spellsuggest = "best,9"

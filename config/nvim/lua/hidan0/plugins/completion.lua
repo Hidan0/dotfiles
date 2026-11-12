@@ -14,6 +14,9 @@ return {
                     auto_show = false,
                 },
                 ghost_text = { enabled = false },
+                accept = {
+                    auto_brackets = { enabled = false },
+                },
             },
 
             sources = {

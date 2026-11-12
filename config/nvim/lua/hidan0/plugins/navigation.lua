@@ -69,8 +69,8 @@ return {
                 harpoon:list():prev()
             end, { desc = "Previous harpoon item" })
             vim.keymap.set("n", "<leader>hl", function()
-                harpoon:list():prev()
-            end, { desc = "Previous harpoon item" })
+                harpoon:list():next()
+            end, { desc = "Next harpoon item" })
         end,
     },
 }
