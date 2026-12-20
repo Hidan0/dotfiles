@@ -2,11 +2,11 @@ require("hidan0.keymaps")
 require("hidan0.options")
 require("hidan0.lazy")
 
--- Highlight when yanking (copying) text.
-vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking (copying) text",
+-- Highlight yanked and pasted text.
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    desc = "Highlight yanked and pasted text",
     callback = function()
-        vim.hl.on_yank()
+        vim.hl.hl_op()
     end,
 })
 
