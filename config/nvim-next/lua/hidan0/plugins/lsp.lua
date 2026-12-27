@@ -187,15 +187,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
     desc = "Prefer LSP folds when available (markdown stays on treesitter)",
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
-        local win = vim.fn.bufwinid(args.buf)
         if
-            client
-            and win ~= -1
-            and vim.bo[args.buf].filetype ~= "markdown"
-            and client:supports_method("textDocument/foldingRange")
+            not client
+            or vim.bo[args.buf].filetype == "markdown"
+            or not client:supports_method("textDocument/foldingRange")
         then
-            vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+            return
         end
+        -- Switch only once the server answers with some folds: until then
+        -- vim.lsp.foldexpr() finds none, and lua_ls takes several seconds.
+        local params = { textDocument = vim.lsp.util.make_text_document_params(args.buf) }
+        client:request("textDocument/foldingRange", params, function(_, ranges)
+            if ranges and #ranges > 0 then
+                for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+                    vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+                end
+            end
+        end, args.buf)
     end,
 })
 

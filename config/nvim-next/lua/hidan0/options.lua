@@ -57,6 +57,8 @@ vim.o.foldmethod = "expr"
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldtext = ""
 vim.opt.fillchars = { foldopen = "", foldclose = "", foldsep = " ", foldinner = " " }
+-- Sessions (:restart, ZR) would bring back the old fold options over these.
+vim.opt.sessionoptions:remove("folds")
 
 -- spelling
 vim.o.spelllang = profile.spelllang

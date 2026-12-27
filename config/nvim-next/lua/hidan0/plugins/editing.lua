@@ -2,6 +2,11 @@ local profile = require("hidan0.profile")
 
 require("mini.surround").setup()
 
+-- After `nvim .`, :restart (ZR) opens "." again while it restores the session, and
+-- oil, which loads it asynchronously, turns the restored file into an oil buffer.
+if vim.v.startreason == "restart" and vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
+    vim.cmd("%argdelete | enew | bwipeout #")
+end
 require("oil").setup({ view_options = { show_hidden = true } })
 vim.keymap.set("n", "<leader>e", "<Cmd>Oil<CR>", { desc = "Open Oil" })
 
