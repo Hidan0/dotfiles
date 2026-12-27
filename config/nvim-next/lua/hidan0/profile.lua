@@ -7,6 +7,16 @@ end
 
 local vault = vim.fs.normalize("~/notes/second_brain")
 
+-- Keeps the servers whose program is on PATH, so a machine can add them one at
+-- a time. Takes server name -> executable.
+local function installed(servers)
+    local names = vim.tbl_filter(function(server)
+        return vim.fn.executable(servers[server]) == 1
+    end, vim.tbl_keys(servers))
+    table.sort(names)
+    return names
+end
+
 local profiles = {
     home = {
         notes = vim.fn.isdirectory(vault) == 1,
@@ -39,7 +49,16 @@ local profiles = {
         mason = false, -- tools come from MSYS2 pacman and rustup
         format_on_save = false, -- reformatting legacy C would pollute diffs
         spelllang = "en",
-        servers = { "clangd", "rust_analyzer" },
+        servers = installed({
+            bashls = "bash-language-server",
+            clangd = "clangd",
+            jsonls = "vscode-json-language-server",
+            ruff = "ruff",
+            rust_analyzer = "rust-analyzer",
+            tombi = "tombi",
+            ty = "ty",
+            yamlls = "yaml-language-server",
+        }),
     },
 }
 

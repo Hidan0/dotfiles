@@ -12,7 +12,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
             if not ev.data.active then
                 vim.cmd.packadd("nvim-treesitter")
             end
-            vim.cmd("TSUpdate")
+            -- Not :TSUpdate, which compiles up to 100 parsers at once.
+            require("nvim-treesitter").update(nil, { max_jobs = 2, summary = true })
         end
     end,
 })
